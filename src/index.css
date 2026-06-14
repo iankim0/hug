@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Cozy Night — dark purple room theme */
+:root {
+  --bg: #1a1730;
+  --surface: #222048;
+  --surface-raised: #2a2758;
+  --ink: #e8e4f8;
+  --ink-muted: #8a84b8;
+  --accent: #a78bfa;
+  --accent-light: #c4b5fd;
+  --border: #38356a;
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.55);
+  --radius: 12px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
