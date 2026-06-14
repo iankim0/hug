@@ -170,11 +170,23 @@ export function useScoreboardsPanel() {
     onSuccess: () => qc.invalidateQueries({ queryKey: eQk }),
   })
 
+  // ── Add missing member to an existing tally ────────────────────────────────
+  const addTallyEntry = useMutation({
+    mutationFn: async ({ boardId, member }: { boardId: string; member: Member }) => {
+      const { error } = await supabase.from('scoreboard_entries').insert({
+        scoreboard_id: boardId, label: `${member.name} ${member.emoji}`,
+        value: '0', member_id: member.id, sort_order: Math.floor(Date.now() / 1000),
+      })
+      if (error) throw error
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: eQk }),
+  })
+
   const entriesFor = (boardId: string) => allEntries.filter(e => e.scoreboard_id === boardId)
 
   return {
     boards, members, memberById, me, isLoading,
     entriesFor,
-    createBoard, deleteBoard, increment, addEntry, editEntry, deleteEntry,
+    createBoard, deleteBoard, increment, addEntry, addTallyEntry, editEntry, deleteEntry,
   }
 }

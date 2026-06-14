@@ -168,7 +168,7 @@ function ItemRow({
   small?: boolean
 }) {
   return (
-    <div className="flex items-center gap-2 py-1 rounded-lg group px-1">
+    <div className="flex items-center gap-2 py-1 rounded-lg px-1">
       <Checkbox checked={item.is_done} onChange={onToggle} />
       <span
         className={`flex-1 ${small ? 'text-sm' : 'text-sm'}`}
@@ -189,7 +189,7 @@ function ItemRow({
           onClick={onAddChild}
           aria-label="Add sub-item"
           title="Add sub-item"
-          className="opacity-0 group-hover:opacity-60 focus-visible:opacity-60 w-6 h-6 flex items-center justify-center rounded text-base leading-none"
+          className="opacity-40 w-6 h-6 flex items-center justify-center rounded text-base leading-none"
           style={{ color: 'var(--ink-muted)' }}
         >
           +
@@ -198,7 +198,7 @@ function ItemRow({
       <button
         onClick={onDelete}
         aria-label="Delete"
-        className="opacity-0 group-hover:opacity-60 focus-visible:opacity-60 w-6 h-6 flex items-center justify-center rounded text-base leading-none"
+        className="opacity-40 w-6 h-6 flex items-center justify-center rounded text-base leading-none"
         style={{ color: 'var(--ink-muted)' }}
       >
         ×

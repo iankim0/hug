@@ -73,6 +73,7 @@ export default function ScoreboardsPanel({ onClose }: { onClose: () => void }) {
     onDelete: async () => { await ctx.deleteBoard.mutateAsync(board.id); setView('list') },
     increment: ctx.increment,
     addEntry: ctx.addEntry,
+    addTallyEntry: ctx.addTallyEntry,
     editEntry: ctx.editEntry,
     deleteEntry: ctx.deleteEntry,
   }
@@ -92,6 +93,7 @@ type DetailProps = {
   onDelete: () => void
   increment: { mutate: (e: Entry) => void }
   addEntry: { mutate: (args: { boardId: string; kind: Scoreboard['kind']; label: string }) => void; isPending: boolean }
+  addTallyEntry: { mutate: (args: { boardId: string; member: Member }) => void; isPending: boolean }
   editEntry: { mutate: (args: { id: string; value: string }) => void }
   deleteEntry: { mutate: (id: string) => void }
 }
@@ -108,7 +110,10 @@ function DetailHeader({ board, onBack, onDelete }: { board: Scoreboard; onBack: 
 
 // ── Tally ─────────────────────────────────────────────────────────────────────
 
-function TallyDetail({ board, entries, memberById, onBack, onDelete, increment }: DetailProps) {
+function TallyDetail({ board, entries, members, memberById, onBack, onDelete, increment, addTallyEntry }: DetailProps) {
+  const membersWithEntries = new Set(entries.map(e => e.member_id).filter(Boolean))
+  const missingMembers = members.filter(m => !membersWithEntries.has(m.id))
+
   return (
     <div className="space-y-4">
       <DetailHeader board={board} onBack={onBack} onDelete={onDelete} />
@@ -139,6 +144,22 @@ function TallyDetail({ board, entries, memberById, onBack, onDelete, increment }
           )
         })}
       </ul>
+      {missingMembers.length > 0 && (
+        <div className="pt-2 space-y-2" style={{ borderTop: '1px solid var(--border)' }}>
+          {missingMembers.map(m => (
+            <button
+              key={m.id}
+              onClick={() => addTallyEntry.mutate({ boardId: board.id, member: m })}
+              disabled={addTallyEntry.isPending}
+              className="flex items-center gap-2 text-sm disabled:opacity-40"
+              style={{ color: 'var(--ink-muted)' }}
+            >
+              <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: m.color }} />
+              + Add {m.name} {m.emoji}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -167,7 +188,7 @@ function MonthlyDetail({ board, entries, onBack, onDelete, addEntry, editEntry, 
 
       <ul className="space-y-2">
         {entries.map(entry => (
-          <li key={entry.id} className="flex items-center gap-3 group">
+          <li key={entry.id} className="flex items-center gap-3">
             <span className="flex-1 text-sm" style={{ color: 'var(--ink)' }}>{entry.label}</span>
             {editingId === entry.id ? (
               <form onSubmit={e => { e.preventDefault(); commitEdit(entry.id) }} className="flex items-center gap-2">
@@ -189,7 +210,7 @@ function MonthlyDetail({ board, entries, onBack, onDelete, addEntry, editEntry, 
                 </button>
                 <button
                   onClick={() => deleteEntry.mutate(entry.id)}
-                  className="opacity-0 group-hover:opacity-50 text-sm w-5"
+                  className="opacity-40 text-sm w-5"
                   style={{ color: 'var(--ink-muted)' }}
                   aria-label="Delete"
                 >×</button>

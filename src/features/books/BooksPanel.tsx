@@ -174,7 +174,7 @@ function BookRow({ book, members, memberById, onCycleStatus, onCycleReader, onDe
   const [m1, m2] = members
 
   return (
-    <li className="flex items-center gap-2 py-1.5 px-1 rounded-lg group">
+    <li className="flex items-center gap-2 py-1.5 px-1 rounded-lg">
       <span className="text-base flex-shrink-0" aria-label={STATUS_LABEL[book.status]}>
         {STATUS_ICON[book.status]}
       </span>
@@ -199,7 +199,7 @@ function BookRow({ book, members, memberById, onCycleStatus, onCycleReader, onDe
       {/* Status action */}
       <button
         onClick={onCycleStatus}
-        className="text-xs px-2 py-1 rounded-lg flex-shrink-0 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+        className="text-xs px-2 py-1 rounded-lg flex-shrink-0"
         style={{ background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--ink-muted)' }}
       >
         {STATUS_ACTION[book.status]}
@@ -208,7 +208,7 @@ function BookRow({ book, members, memberById, onCycleStatus, onCycleReader, onDe
       {/* Delete */}
       <button
         onClick={onDelete}
-        className="w-6 h-6 flex items-center justify-center text-base opacity-0 group-hover:opacity-50 focus-visible:opacity-50"
+        className="w-6 h-6 flex items-center justify-center text-base opacity-40"
         style={{ color: 'var(--ink-muted)' }}
         aria-label="Delete"
       >×</button>
